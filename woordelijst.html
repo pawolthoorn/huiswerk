@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Woordentoets</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+        .optie { margin: 10px 0; padding: 10px; width: 100%; cursor: pointer; }
+        #score { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Woordentoets</h2>
+    <p id="progress"></p>
+    <p id="vraag"></p>
+    <div id="opties"></div>
+    <p id="score">Score: 0</p>
+    <p id="fout" style="color:red;">Fout: 0</p>
+    <script>
+        const vragen = [
+            ["Bij een familie horen, doordat je met iemand van die familie getrouwd bent.", "aangetrouwd"],
+            ["Het kind van een ander in je gezin opnemen, waardoor het volgens de wet jouw kind wordt.", "adopteren"],
+            ["Oorspronkelijk familie van iemand zijn.", "afstammen"],
+            ["Een kort verhaal, meestal over een leuke gebeurtenis uit iemands leven.", "anekdote"],
+            ["Een boek waarin iemand zijn eigen leven beschrijft.", "autobiografie"],
+            ["Een figuur, meestal in de vorm van een versierd schild, waaraan je een familie herkent.", "familiewapen"],
+            ["De deeltjes in de cellen die ervoor zorgen dat erfelijke eigenschappen van ouders overgaan op de kinderen.", "genen"],
+            ["Het dagelijks leven in het gezin.", "gezinsleven"],
+            ["Als je een sterke band met elkaar hebt.", "hecht"],
+            ["De mededeling, de bekendmaking.", "kennisgeving"],
+            ["Het huis waar je ouders wonen en waar je opgroeit.", "ouderlijk huis"],
+            ["De zorg voor kinderen die niet bij hun eigen ouders kunnen wonen en tijdelijk in een ander gezin wonen.", "pleegzorg"],
+            ["De naam waarmee je aangesproken wordt.", "roepnaam"],
+            ["De zus van degene met wie je getrouwd bent.", "schoonzus"],
+            ["Een schema waarin je kunt zien van wie je afstamt.", "stamboom"],
+            ["Een gewoonte of gebruik dat overgaat op kinderen.", "traditie"],
+            ["Familie van elkaar zijn.", "verwantschap"],
+            ["Iemand die wettelijk verantwoordelijk is voor een kind.", "voogd"],
+            ["Iemand die vroeger leefde en van wie je familie afstamt.", "voorouder"],
+            ["De broer van degene met wie je getrouwd bent.", "zwager"]
+            ["Iemand die familie van je is, niet aangetrouwd.", "bloedverwant"],
+            ["Gemiddeld, heel gewoon.", "doorsnee"],
+            ["Iets meekrijgen van ouders of voorouders, zoals een talent.", "erven"],
+            ["Alle personen uit een familie, vanaf de allereerste voorouders.", "geslacht"],
+            ["Iemand die voor zijn werk gezinnen met problemen helpt, bijvoorbeeld op het gebied van wonen of opvoeden.", "gezinscoach"],
+            ["Het gezin wordt groter doordat er een kind bij komt.", "gezinsuitbreiding"],
+            ["Goed bij elkaar passend.", "harmonieus"],
+            ["De geschiedenis.", "historie"],
+            ["De jongste van twee personen uit een gezin met dezelfde roepnaam.", "junior"],
+            ["Het kind, kleinkind, achterkleinkind of kind dat daar weer uit geboren is. De nakomeling.", "nakomeling"],
+            ["Het kind, kleinkind, achterkleinkind of kind dat daar weer uit geboren is. De nazaat.", "nazaät"],
+            ["Iemands taak overnemen, nadat die ermee gestopt is.", "opvolgen"],
+            ["De man of vrouw met wie je samenleeft of getrouwd bent.", "partner"],
+            ["Een gezin met veel problemen.", "probleemgezin"],
+            ["Beroemd en berucht tegelijk.", "roemrucht"],
+            ["De oudste van twee personen uit een gezin met dezelfde roepnaam.", "senior"],
+            ["De man waar een familie van afstamt.", "stamvader"],
+            ["De nakomeling, de afstammeling.", "telg"],
+            ["Een langdurige vijandschap.", "vete"],
+            ["Met veel zorg en aandacht voor anderen.", "zorgzaam"]            
+        ];
+
+        let index = 0;
+        let score = 0;
+        let fout = 0;
+        vragen.sort(() => Math.random() - 0.05);
+
+        function laadVraag() {
+            if (index >= vragen.length) {
+                alert(`Klaar! Je score: ${score}/${vragen.length}`);
+                return;
+            }
+
+            const [betekenis, correct] = vragen[index];
+            document.getElementById("vraag").innerText = betekenis;
+            document.getElementById("progress").innerText = index+" van "+vragen.length;
+
+            const opties = [correct];
+            while (opties.length < 4) {
+                const willekeurig = vragen[Math.floor(Math.random() * vragen.length)][1]; // neem een willekeurig woord
+                if (!opties.includes(willekeurig)) opties.push(willekeurig);
+            }
+            opties.sort(() => Math.random() - 0.5);
+
+            const container = document.getElementById("opties");
+            container.innerHTML = "";
+
+            opties.forEach(optie => {
+                const button = document.createElement("button");
+                button.className = "optie";
+                button.innerText = optie;
+                button.onclick = () => controleer(optie, correct);
+                container.appendChild(button);
+            });
+        }
+
+        function controleer(gekozen, correct) {
+            if (gekozen === correct) 
+                score++;
+            else
+                fout++;
+            document.getElementById("score").innerText = `Score: ${score}`;
+            document.getElementById("fout").innerText = `Aantal fout: ${fout}`;
+            index++;
+            laadVraag();
+        }
+
+        laadVraag();
+    </script>
+</body>
+</html>
